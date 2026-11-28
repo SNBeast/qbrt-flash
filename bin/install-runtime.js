@@ -172,19 +172,16 @@ export function installRuntime(platform, arch) {
           const pluginDir = path.join(executableDir, 'plugins');
           if (arch === 'armv7l') {
             // ARM Flash Player only existed as a PPAPI plugin, so an NPAPI shim is needed
-            const wrapperZip = path.join(tempDir, 'freshplayerplugin-armhf.zip');
-            const wrapperSo = 'libfreshwrapper-flashplayer.so';
+            const wrapperName = 'libfreshwrapper-flashplayer';
+            const wrapperSo = path.join(pluginDir, `${wrapperName}.so`);
             const playerSo = 'libpepflashplayer.so';
             return fs.mkdir(pluginDir)
             .then(() => fs.copy(path.join(buildSupportDir, playerSo), path.join(pluginDir, playerSo)))
             .then(() => fs.copy(path.join(buildSupportDir, 'manifest.json'), path.join(pluginDir, 'manifest.json')))
             .then(() => downloadFile(
-              // pinned because future releases will likely just bundle ffmpeg and become GPL,
-              // but if you need hardware video decoding for some reason then you'll probably need that.
-              'https://github.com/SNBeast/freshplayerplugin/releases/download/v0.4.1/freshplayerplugin-armhf.zip',
-              wrapperZip,
-            ))
-            .then(() => new AdmZip(wrapperZip).extractEntryTo(wrapperSo, pluginDir, false));
+              `https://github.com/SNBeast/freshplayerplugin/releases/download/v0.5.0/${wrapperName}.armhf.so`,
+              wrapperSo,
+            ));
           }
           else {
             const archive = `flash_player_npapi_linux.${arch === 'ia32' ? 'i386' : 'x86_64'}.tar.gz`;
