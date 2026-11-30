@@ -175,9 +175,11 @@ export function installRuntime(platform, arch) {
             const wrapperName = 'libfreshwrapper-flashplayer';
             const wrapperSo = path.join(pluginDir, `${wrapperName}.so`);
             const playerSo = 'libpepflashplayer.so';
+            const ppapiDir = path.join(pluginDir, 'ppapi');
             return fs.mkdir(pluginDir)
-            .then(() => fs.copy(path.join(buildSupportDir, playerSo), path.join(pluginDir, playerSo)))
-            .then(() => fs.copy(path.join(buildSupportDir, 'manifest.json'), path.join(pluginDir, 'manifest.json')))
+            .then(() => fs.mkdir(ppapiDir))
+            .then(() => fs.copy(path.join(buildSupportDir, playerSo), path.join(ppapiDir, playerSo)))
+            .then(() => fs.copy(path.join(buildSupportDir, 'manifest.json'), path.join(ppapiDir, 'manifest.json')))
             .then(() => downloadFile(
               `https://github.com/SNBeast/freshplayerplugin/releases/download/v0.5.0/${wrapperName}.armhf.so`,
               wrapperSo,
