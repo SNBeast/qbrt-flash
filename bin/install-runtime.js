@@ -187,12 +187,8 @@ export function installRuntime(platform, arch) {
           }
           else {
             const archive = `flash_player_npapi_linux.${arch === 'ia32' ? 'i386' : 'x86_64'}.tar.gz`;
-            const archivePath = path.join(tempDir, archive);
-            return downloadFile(
-              `https://web.archive.org/web/0if_/https://fpdownload.adobe.com/get/flashplayer/pdc/32.0.0.371/${archive}`,
-              archivePath,
-            )
-            .then(() => fs.mkdir(pluginDir))
+            const archivePath = path.join(buildSupportDir, archive);
+            return fs.mkdir(pluginDir)
             .then(() => extract({file: archivePath, cwd: pluginDir}, ['libflashplayer.so']));
           }
         }),

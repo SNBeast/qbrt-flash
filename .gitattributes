@@ -6,3 +6,4 @@
 *.exe binary
 *.dll binary
 *.so binary
+*.tar.gz binary
